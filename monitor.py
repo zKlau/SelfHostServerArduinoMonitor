@@ -3,8 +3,11 @@ import requests
 import time
 import subprocess
 import os
+from dotenv import load_dotenv
 
-ser = serial.Serial('COM12', 9600, timeout=1)
+load_dotenv()
+
+ser = serial.Serial('COM7', 9600, timeout=1)
 BESZEL_URL = "https://stats.zklau.com/api/collections/systems/records"
 SYSTEM_NAME = "M720q-0"
 HEADERS = {"Authorization": os.getenv("BESZEL_KEY")}
@@ -19,8 +22,8 @@ while True:
         load = info.get('l1', 'N/A')
         uptime = info.get('u', 0) / 3600
 
-        ser.write(f"L1:CPU {cpu:.0f}% MEM {mem:.0f}%\n".encode())
-        ser.write(f"L2:Load {load} Uptime {uptime:.0f}h\n".encode())
+        ser.write(f"L1:CPU {cpu:.0f}%|MEM {mem:.0f}%\n".encode())
+        ser.write(f"L2:Load {load}|Uptime {uptime:.0f}h\n".encode())
         print(f"Sent: CPU {cpu}%, MEM {mem}%, Load {load}, Uptime {uptime}h")
 
     except:
